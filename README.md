@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PlanIT
 
-## Getting Started
+PlanIT is a private personal life-management and productivity planner. This repository contains the initial Next.js, UI toolkit, database, and authentication foundation. Planner screens and features are intentionally not included.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 20.9 or newer
+- npm
+- A Neon PostgreSQL URL for database operations
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local`.
+3. Set `DATABASE_URL` to a Neon PostgreSQL connection string. Set `BETTER_AUTH_SECRET` to a unique secret (for example, generate one with `openssl rand -base64 32`) and keep `BETTER_AUTH_URL` set to the local origin.
+4. Start the development server with `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app shell can start without connecting to a database. The Better Auth route and Drizzle database operations require `DATABASE_URL`. No database connection is made during this setup.
 
-## Learn More
+## Commands
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` — start the development server
+- `npm run build` — build for production
+- `npm run lint` — run ESLint
+- `npm run typecheck` — check TypeScript
+- `npm run db:generate` — generate migrations from the Drizzle schema
+- `npm run db:migrate` — apply generated migrations to the configured database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Authentication and database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Better Auth is configured for email and password sign-in, with public sign-up disabled. Its API handler is mounted at `/api/auth/[...all]`. The Drizzle schema contains Better Auth’s user, session, account, and verification tables. Configure `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` before using authentication.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No credentials are included in this repository. `.env` and `.env.local` are ignored by Git; `.env.example` is tracked.

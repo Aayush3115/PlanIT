@@ -31,3 +31,15 @@ The app shell can start without connecting to a database. The Better Auth route 
 Better Auth is configured for email and password sign-in, with public sign-up disabled. Its API handler is mounted at `/api/auth/[...all]`. The Drizzle schema contains Better Auth’s user, session, account, and verification tables. Configure `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` before using authentication.
 
 No credentials are included in this repository. `.env` and `.env.local` are ignored by Git; `.env.example` is tracked.
+
+## Vercel deployment
+
+Vercel detects this Next.js project automatically; no custom `vercel.json` is needed. Import the Git repository in Vercel and keep the framework preset as Next.js.
+
+Add these environment variables in the Vercel project settings for each environment you use:
+
+- `DATABASE_URL` — the Neon PostgreSQL connection string.
+- `BETTER_AUTH_SECRET` — a unique production secret; do not reuse a local or preview secret.
+- `BETTER_AUTH_URL` — the full public origin of that deployment, such as `https://your-production-domain.example`.
+
+For previews, configure the preview deployment origin separately if you intend to use authentication there. After setting variables, redeploy so the build and runtime receive them. This repository does not include credentials or a Vercel project link.

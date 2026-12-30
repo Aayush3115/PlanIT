@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Today | PlanIT',
-  description: 'Your daily planner for habits, priorities, and steady progress.',
+  description: 'Plan, track, and grow with your personal life planner.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Image from 'next/image';
 import {
   ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, CloudCheck,
   Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles,
@@ -45,7 +46,9 @@ export default function JournalPage() {
       <div className="planner-shell">
         <aside className="sidebar glass-panel">
           <div>
-            <div className="brand-row"><span className="brand-year">2027</span><span className="brand-tag">Horizon</span></div>
+            <div className="brand-row">
+              <Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority />
+            </div>
             <nav className="side-nav" aria-label="Planner sections">
               {navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Journal' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}
             </nav>

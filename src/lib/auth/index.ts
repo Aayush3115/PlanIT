@@ -23,10 +23,13 @@ export const auth = betterAuth({
     otpLength: 6,
     expiresIn: 10 * 60,
     allowedAttempts: 5,
-    sendVerificationOTP: async ({ email, otp }) => {
+    sendVerificationOTP: async ({ email, otp, type }) => {
       const apiKey = process.env.RESEND_API_KEY;
       if (!apiKey) throw new Error('RESEND_API_KEY is required to send verification codes.');
       const from = process.env.EMAIL_FROM || 'PlanIT <onboarding@resend.dev>';
+      const isPasswordReset = type === 'forget-password';
+      const subject = isPasswordReset ? 'Your PlanIT password reset code' : 'Your PlanIT verification code';
+      const purpose = isPasswordReset ? 'reset your PlanIT password' : 'verify your email and finish creating your PlanIT account';
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -36,9 +39,9 @@ export const auth = betterAuth({
         body: JSON.stringify({
           from,
           to: [email],
-          subject: 'Your PlanIT verification code',
-          text: `Your PlanIT verification code is ${otp}. It expires in 10 minutes.`,
-          html: `<div style="font-family:Arial,sans-serif;color:#26351e"><h1>Verify your email</h1><p>Enter this code in PlanIT to finish creating your account:</p><p style="font-size:30px;font-weight:700;letter-spacing:8px">${otp}</p><p>This code expires in 10 minutes.</p></div>`,
+          subject,
+          text: `Your PlanIT code to ${purpose} is ${otp}. It expires in 10 minutes.`,
+          html: `<div style="font-family:Arial,sans-serif;color:#26351e"><h1>Your PlanIT code</h1><p>Enter this code to ${purpose}:</p><p style="font-size:30px;font-weight:700;letter-spacing:8px">${otp}</p><p>This code expires in 10 minutes.</p></div>`,
         }),
       });
       if (!response.ok) throw new Error('PlanIT could not send the verification email.');

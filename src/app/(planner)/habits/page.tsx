@@ -1,8 +1,9 @@
 'use client';
 
+import { AuthSignOut } from "@/components/auth-sign-out";
 import { useMemo, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { BookOpen, CalendarDays, Check, CheckCircle2, UserRound, LogOut, Droplets, Edit3, Flag, Footprints, Grid2X2, Plus, RotateCcw, Sparkles, Images, Sun, X, Flame, TrendingUp } from 'lucide-react';
+import { BookOpen, CalendarDays, Check, CheckCircle2, UserRound, Droplets, Edit3, Flag, Footprints, Grid2X2, Plus, RotateCcw, Sparkles, Images, Sun, X, Flame, TrendingUp } from 'lucide-react';
 
 type Habit = { id: number; title: string; cadence: string; streak: number; icon: 'journal' | 'walk' | 'read' | 'water' | 'custom'; days: boolean[] };
 const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -58,7 +59,7 @@ export default function HabitsPage() {
       <aside className="sidebar glass-panel">
         <div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div>
           <nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Habits' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav>
-        </div><div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div>
+        </div><div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div></details></div>
       </aside>
 
       <main className="main-content habits-main">

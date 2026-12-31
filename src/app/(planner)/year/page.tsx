@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { CalendarDays, CheckCircle2, UserRound, LogOut, Edit3, Flag, Grid2X2, RotateCcw, Sparkles, Images, Sun } from 'lucide-react';
+import { AuthSignOut } from "@/components/auth-sign-out";
+import { CalendarDays, CheckCircle2, UserRound, Edit3, Flag, Grid2X2, RotateCcw, Sparkles, Images, Sun } from 'lucide-react';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
@@ -29,7 +30,7 @@ export default function YearPage() {
       <aside className="sidebar glass-panel">
         <div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div>
           <nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Year' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav>
-        </div><div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div>
+        </div><div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div></details></div>
       </aside>
 
       <main className="main-content year-main">

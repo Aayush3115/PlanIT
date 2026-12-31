@@ -7,6 +7,7 @@ import {
   Edit3, Flag, Flame, Grid2X2, Moon, Plus, RotateCcw, Sparkles, Images,
   Sun, Sunrise, X,
 } from 'lucide-react';
+import { authClient } from '@/lib/auth/client';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun },
@@ -22,6 +23,7 @@ const navigation = [
 type Habit = { id: number; title: string; done: boolean };
 
 export default function HomePage() {
+  const { data: authSession } = authClient.useSession();
   const [habits, setHabits] = useState<Habit[]>([
     { id: 1, title: 'Morning journal pages', done: true },
     { id: 2, title: '25 min outdoor walk', done: true },
@@ -35,6 +37,7 @@ export default function HomePage() {
   const [sky, setSky] = useState('Auto');
   const complete = habits.filter((habit) => habit.done).length;
   const percent = habits.length ? Math.round((complete / habits.length) * 100) : 0;
+  const firstName = authSession?.user.name?.split(' ')[0] || 'there';
   const dateLabel = useMemo(() => new Intl.DateTimeFormat('en', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   }).format(date), [date]);
@@ -72,7 +75,7 @@ export default function HomePage() {
               ))}
             </nav>
           </div>
-          <div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div>
+          <div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title={authSession?.user.name || 'Account menu'}>{authSession?.user.image ? <Image src={authSession.user.image} alt="" width={28} height={28} unoptimized /> : <UserRound size={15} />}</summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><button type="button" onClick={async () => { await authClient.signOut(); window.location.replace('/login'); }}><LogOut size={15} />Log out</button></div></details></div>
         </aside>
 
         <main className="main-content" id="today">
@@ -98,7 +101,7 @@ export default function HomePage() {
           <section className="greeting-row">
             <div className="greeting-copy">
               <p className="eyebrow">A new day, a little more progress</p>
-              <h1>Good evening, Aayush</h1>
+              <h1>Good evening, {firstName}</h1>
               <p className="word-line">My word for 2027 is <em>Optimistic</em><button className="tiny-edit" aria-label="Edit 2027 word"><Edit3 size={14} /></button></p>
             </div>
             <div className="summit-card glass-panel">

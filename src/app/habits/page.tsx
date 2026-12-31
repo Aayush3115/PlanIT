@@ -10,8 +10,8 @@ const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
   { label: 'Goals', href: '/goals', icon: Flag }, { label: 'Calendar', href: '/calendar', icon: CalendarDays },
-  { label: 'Habits', href: '/habits', icon: CheckCircle2 }, { label: 'Reset', href: '#reset', icon: RotateCcw },
-  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '#vision-board', icon: Sparkles },
+  { label: 'Habits', href: '/habits', icon: CheckCircle2 }, { label: 'Reset', href: '/reset', icon: RotateCcw },
+  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '/vision', icon: Sparkles },
 ];
 const initialHabits: Habit[] = [
   { id: 1, title: 'Morning journal pages', cadence: 'Daily', streak: 12, icon: 'journal', days: [true, true, true, true, false, false, false] },

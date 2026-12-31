@@ -14,9 +14,9 @@ const navigation = [
   { label: 'Goals', href: '/goals', icon: Flag },
   { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Habits', href: '/habits', icon: CheckCircle2 },
-  { label: 'Reset', href: '#reset', icon: RotateCcw },
+  { label: 'Reset', href: '/reset', icon: RotateCcw },
   { label: 'Year', href: '/year', icon: Grid2X2 },
-  { label: 'Vision board', href: '#vision-board', icon: Sparkles },
+  { label: 'Vision board', href: '/vision', icon: Sparkles },
 ];
 
 type Habit = { id: number; title: string; done: boolean };
@@ -33,7 +33,6 @@ export default function HomePage() {
   const [priority, setPriority] = useState('Outline Q1 creative milestones for 2027');
   const [date, setDate] = useState(new Date(2026, 11, 29));
   const [sky, setSky] = useState('Auto');
-  const [resetStarted, setResetStarted] = useState(false);
   const complete = habits.filter((habit) => habit.done).length;
   const percent = habits.length ? Math.round((complete / habits.length) * 100) : 0;
   const dateLabel = useMemo(() => new Intl.DateTimeFormat('en', {
@@ -109,8 +108,8 @@ export default function HomePage() {
           </section>
 
           <article className="reset-card glass-panel">
-            <div><h2>My December reset</h2><p>{resetStarted ? 'Your reset is ready. Take a moment to reflect on the month.' : 'Look back on the month, archive wins, and set intentions for January 2027'}</p></div>
-            <button className="primary-button" onClick={() => setResetStarted((started) => !started)}>{resetStarted ? 'Continue reset' : 'Begin reset'}<ArrowRight size={16} /></button>
+            <div><h2>My December reset</h2><p>Look back on the month, archive wins, and set intentions for January 2027</p></div>
+            <a className="primary-button" href="/reset">Begin reset<ArrowRight size={16} /></a>
           </article>
 
           <section className="action-grid">

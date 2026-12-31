@@ -44,7 +44,7 @@ button { cursor: pointer; }
 .nav-link.active { color: white; background: var(--pine); font-weight: 600; }
 .sync-status { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 15px 8px 2px; color: var(--muted); font-size: 11px; }
 .sync-status svg { color: #6c7c5b; }
-.profile-icon { width: 28px; height: 28px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(44,58,30,.16); border-radius: 50%; color: #34462a; background: rgba(225,232,213,.8); }
+.profile-icon { width: 28px; height: 28px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(44,58,30,.16); border-radius: 50%; color: #34462a; background: rgba(225,232,213,.8); }
 .main-content { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .date-stepper { padding: 4px 8px; display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; white-space: nowrap; font-size: 12px; }

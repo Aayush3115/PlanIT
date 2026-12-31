@@ -1,8 +1,11 @@
 import {
   boolean,
+  date,
+  integer,
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 
 export const user = pgTable('user', {
@@ -55,4 +58,45 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
 
-export const authSchema = { user, session, account, verification };
+export const plannerPreference = pgTable('planner_preference', {
+  userId: text('user_id').primaryKey().references(() => user.id, { onDelete: 'cascade' }),
+  yearWord: text('year_word').notNull().default('Optimistic'),
+  sky: text('sky').notNull().default('Auto'),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
+
+export const dailyPriority = pgTable('daily_priority', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  day: date('day', { mode: 'string' }).notNull(),
+  title: text('title').notNull(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => [uniqueIndex('daily_priority_user_day_unique').on(table.userId, table.day)]);
+
+export const habit = pgTable('habit', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+}, (table) => [uniqueIndex('habit_user_title_unique').on(table.userId, table.title)]);
+
+export const habitCompletion = pgTable('habit_completion', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  habitId: text('habit_id').notNull().references(() => habit.id, { onDelete: 'cascade' }),
+  day: date('day', { mode: 'string' }).notNull(),
+}, (table) => [uniqueIndex('habit_completion_habit_day_unique').on(table.habitId, table.day)]);
+
+export const todayTodo = pgTable('today_todo', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  day: date('day', { mode: 'string' }).notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const authSchema = {
+  user, session, account, verification, plannerPreference,
+  dailyPriority, habit, habitCompletion, todayTodo,
+};

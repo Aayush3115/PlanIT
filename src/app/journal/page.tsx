@@ -12,7 +12,7 @@ const navigation = [
   { label: 'Today', href: '/', icon: Sun },
   { label: 'Journal', href: '/journal', icon: Edit3 },
   { label: 'Goals', href: '#goals', icon: Flag },
-  { label: 'Calendar', href: '#calendar', icon: CalendarDays },
+  { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Habits', href: '/#habits', icon: CheckCircle2 },
   { label: 'Reset', href: '#reset', icon: RotateCcw },
   { label: 'Year', href: '#year', icon: Grid2X2 },

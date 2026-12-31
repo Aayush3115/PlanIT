@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { BookOpen, CalendarDays, Check, CheckCircle2, CloudCheck, Droplets, Edit3, Flag, Footprints, Grid2X2, Plus, RotateCcw, Sparkles, Sun, X, Flame, TrendingUp } from 'lucide-react';
+import { BookOpen, CalendarDays, Check, CheckCircle2, UserRound, Droplets, Edit3, Flag, Footprints, Grid2X2, Plus, RotateCcw, Sparkles, Sun, X, Flame, TrendingUp } from 'lucide-react';
 
 type Habit = { id: number; title: string; cadence: string; streak: number; icon: 'journal' | 'walk' | 'read' | 'water' | 'custom'; days: boolean[] };
 const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -58,7 +58,7 @@ export default function HabitsPage() {
       <aside className="sidebar glass-panel">
         <div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div>
           <nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Habits' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav>
-        </div><div className="sync-status"><span>Synced · Saved</span><CloudCheck size={18} /></div>
+        </div><div className="sync-status"><span>Synced · Saved</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div>
       </aside>
 
       <main className="main-content habits-main">

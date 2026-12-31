@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, CloudCheck,
+  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound,
   Edit3, Flag, Flame, Grid2X2, Moon, Plus, RotateCcw, Sparkles,
   Sun, Sunrise, X,
 } from 'lucide-react';
@@ -72,7 +72,7 @@ export default function HomePage() {
               ))}
             </nav>
           </div>
-          <div className="sync-status"><span>Synced · Saved</span><CloudCheck size={18} /></div>
+          <div className="sync-status"><span>Synced · Saved</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div>
         </aside>
 
         <main className="main-content" id="today">

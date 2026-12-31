@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, CloudCheck,
+  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound,
   Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles,
   Sun, X,
 } from 'lucide-react';
@@ -53,7 +53,7 @@ export default function JournalPage() {
               {navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Journal' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}
             </nav>
           </div>
-          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><CloudCheck size={18} /></div>
+          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div>
         </aside>
 
         <main className="main-content journal-main">

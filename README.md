@@ -1,5 +1,9 @@
 # PlanIT
 
+<p align="center">
+  <img src="public/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width="260" />
+</p>
+
 PlanIT is a personal planner for daily priorities, habits, goals, journaling, calendar events, monthly resets, and a year vision. It is built with Next.js 16, React, TypeScript, Better Auth, Drizzle ORM, and Neon Postgres.
 
 ## Screenshots and visual assets
@@ -24,7 +28,6 @@ PlanIT is a personal planner for daily priorities, habits, goals, journaling, ca
 - A month, week, and year calendar with events and to-dos
 - Daily journal entries, quick notes, monthly resets, vision board items, and profile details
 - Four browser-persisted color themes: Meadow, Ocean, Lavender, and Sunset
-- Optional Google Calendar connection for viewing Google events and syncing newly created PlanIT calendar items
 
 Planner data is private to the signed-in account. Server actions check the session and scope database reads and writes to the current user.
 
@@ -34,7 +37,6 @@ Planner data is private to the signed-in account. Server actions check the sessi
 - npm
 - A Neon PostgreSQL database
 - A Resend account and API key for verification email delivery
-- Google OAuth web client credentials for Google Calendar sync (optional)
 
 ## Local setup
 
@@ -71,31 +73,12 @@ Open [http://localhost:3000](http://localhost:3000). New accounts require email 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | Neon Postgres connection string |
-| `BETTER_AUTH_SECRET` | Yes | Better Auth session secret and key material used to encrypt stored Google tokens |
+| `BETTER_AUTH_SECRET` | Yes | Better Auth session secret |
 | `BETTER_AUTH_URL` | Yes | Local or deployed app origin |
 | `RESEND_API_KEY` | Yes for sign-up and password reset | Sends verification and reset codes |
 | `EMAIL_FROM` | Recommended | Verified sender address for Resend |
-| `GOOGLE_CLIENT_ID` | Only for Google Calendar | Google OAuth web client ID |
-| `GOOGLE_CLIENT_SECRET` | Only for Google Calendar | Google OAuth web client secret |
-| `GOOGLE_REDIRECT_URI` | Only for Google Calendar | OAuth callback URI; local default is `http://localhost:3000/api/integrations/google/callback` |
 
 Keep real credentials in `.env.local`. Do not commit `.env` or `.env.local`.
-
-## Google Calendar setup
-
-1. Create an OAuth client with application type **Web application** in Google Cloud Console and enable the Google Calendar API.
-2. Add the callback URI from `GOOGLE_REDIRECT_URI` to the OAuth client’s authorized redirect URIs. For local development, use:
-
-   ```text
-   http://localhost:3000/api/integrations/google/callback
-   ```
-
-3. Add the client ID and secret to `.env.local`, then restart the dev server.
-4. Sign in to PlanIT, open **Calendar**, and choose **Connect Google Calendar**.
-
-PlanIT requests Google Calendar event access and email identity, encrypts the received tokens before storing them in Postgres, reads events for the visible month, and creates corresponding all-day Google events when a new PlanIT calendar item is added. Disconnecting revokes the stored Google connection. If `BETTER_AUTH_SECRET` changes, reconnect Google Calendar so the token data can be decrypted with the new key.
-
-Google’s [OAuth web server guide](https://developers.google.com/identity/protocols/oauth2/web-server) explains client and consent-screen setup.
 
 ## Database changes
 
@@ -120,14 +103,14 @@ Do not edit an already-applied migration. Add a new migration for follow-up sche
 
 ## Deployment
 
-Vercel can detect and deploy this Next.js project without a custom `vercel.json`. Configure the production environment variables in the Vercel project settings. Set `BETTER_AUTH_URL` and `GOOGLE_REDIRECT_URI` to the production origin, add the matching callback URI in Google Cloud Console, then redeploy.
+Vercel can detect and deploy this Next.js project without a custom `vercel.json`. Configure the production environment variables in the Vercel project settings and set `BETTER_AUTH_URL` to the public origin, then redeploy.
 
 ## Project structure
 
 ```text
 src/
   app/(planner)/       Planner pages and authenticated server actions
-  app/api/             Better Auth and Google OAuth callback handlers
+  app/api/             Better Auth route handler
   components/          Shared account and theme controls
   lib/db/              Drizzle database client and schema
   lib/planner/         Planner data access

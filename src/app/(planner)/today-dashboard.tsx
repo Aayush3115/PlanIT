@@ -2,15 +2,16 @@
 
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2,
-  Edit3, Flag, Flame, Grid2X2, Moon, Plus, RotateCcw, Images,
-  Sun, Sunrise, X,
+  Edit3, Flag, Flame, Grid2X2, Moon, RotateCcw, Images,
+  Sun, Sunrise,
 } from 'lucide-react';
 import { ProfileMenu } from '@/components/profile-menu';
 import {
-  addDashboardTodo, addDailyPriority, loadDashboardDay, removeDashboardTodo,
-  saveDashboardPreferences, setDashboardHabitDone,
+  addDailyPriority, loadDashboardDay, saveDashboardPreferences,
+  setDailyPriorityDone, setDashboardHabitDone,
 } from './today-actions';
 import type { DashboardData } from '@/lib/today/types';
 
@@ -41,8 +42,6 @@ function formatDay(day: string) {
 export function TodayDashboard({ initialData, firstName }: { initialData: DashboardData; firstName: string }) {
   const [data, setData] = useState(initialData);
   const [priorityDraft, setPriorityDraft] = useState('');
-  const [quickTitle, setQuickTitle] = useState('');
-  const [todoOffset, setTodoOffset] = useState('0');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const percent = data.habits.length ? Math.round((data.complete / data.habits.length) * 100) : 0;
@@ -77,30 +76,13 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
     }
   }
 
-  async function addTodo(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const targetDay = shiftDay(data.day, Number(todoOffset));
-    setBusy(true);
+  async function togglePriority(id: string, done: boolean) {
+    setData((current) => ({ ...current, priorities: current.priorities.map((item) => item.id === id ? { ...item, done } : item) }));
     try {
-      const todo = await addDashboardTodo(quickTitle, targetDay);
-      if (targetDay === data.day) setData((current) => ({ ...current, todos: [...current.todos, todo] }));
-      setQuickTitle('');
-      setMessage('To-do saved.');
+      await setDailyPriorityDone(id, data.day, done);
     } catch {
-      setMessage('Could not save the to-do. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function removeTodo(id: string) {
-    setData((current) => ({ ...current, todos: current.todos.filter((todo) => todo.id !== id) }));
-    try {
-      await removeDashboardTodo(id);
-    } catch {
-      setMessage('Could not remove the to-do. Please try again.');
-      const refreshed = await loadDashboardDay(data.day);
-      setData(refreshed);
+      setMessage('Could not save priority progress. Please try again.');
+      setData(await loadDashboardDay(data.day));
     }
   }
 
@@ -147,7 +129,7 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
           <div>
             <div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div>
             <nav className="side-nav" aria-label="Planner sections">
-              {navigation.map(({ label, href, icon: Icon }, index) => <a key={label} className={`nav-link ${index === 0 ? 'active' : ''}`} href={href}><Icon size={18} strokeWidth={index === 0 ? 2.4 : 1.9} />{label}</a>)}
+              {navigation.map(({ label, href, icon: Icon }, index) => <Link key={label} className={`nav-link ${index === 0 ? 'active' : ''}`} href={href}><Icon size={18} strokeWidth={index === 0 ? 2.4 : 1.9} />{label}</Link>)}
             </nav>
           </div>
           <div className="sync-status"><span>Synced · Saved</span><ProfileMenu /></div>
@@ -187,7 +169,7 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
 
           <article className="reset-card glass-panel">
             <div><h2>My December reset</h2><p>Look back on the month, archive wins, and set intentions for January 2027</p></div>
-            <a className="primary-button" href="/reset">Begin reset<ArrowRight size={16} /></a>
+            <Link className="primary-button" href="/reset">Begin reset<ArrowRight size={16} /></Link>
           </article>
 
           <section className="action-grid">
@@ -197,16 +179,7 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
                 <input aria-label="Today's priority" placeholder="Add a priority" value={priorityDraft} onChange={(event) => setPriorityDraft(event.target.value)} maxLength={240} />
                 <button className="primary-button compact" type="submit" disabled={busy || !priorityDraft.trim()}>Set</button>
               </form>
-              {data.priorities.length > 0 && <ol className="priority-list">{data.priorities.map((item) => <li key={item.id}>{item.title}</li>)}</ol>}
-            </article>
-            <article className="content-card glass-panel">
-              <div><h2>Quick add</h2><p>Capture a to-do or calendar reminder</p></div>
-              <form className="quick-form" onSubmit={addTodo}>
-                <input aria-label="Add a to-do" placeholder="Add a to-do" value={quickTitle} onChange={(event) => setQuickTitle(event.target.value)} maxLength={180} />
-                <select aria-label="Schedule day" value={todoOffset} onChange={(event) => setTodoOffset(event.target.value)}><option value="0">Today</option><option value="1">Tomorrow</option></select>
-                <button className="primary-button compact" type="submit" disabled={busy}><Plus size={15} />Add</button>
-              </form>
-              {data.todos.length > 0 && <ul className="todo-list">{data.todos.map((todo) => <li key={todo.id}><Check size={14} />{todo.title}<button aria-label={`Remove ${todo.title}`} onClick={() => removeTodo(todo.id)}><X size={14} /></button></li>)}</ul>}
+              {data.priorities.length > 0 && <ol className="priority-list">{data.priorities.map((item) => <li className={item.done ? 'priority-done' : ''} key={item.id}><label><input type="checkbox" checked={item.done} onChange={(event) => togglePriority(item.id, event.target.checked)} /><span>{item.title}</span></label></li>)}</ol>}
             </article>
           </section>
 

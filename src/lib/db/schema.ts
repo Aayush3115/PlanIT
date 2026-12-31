@@ -2,6 +2,7 @@ import {
   boolean,
   date,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -70,6 +71,7 @@ export const dailyPriority = pgTable('daily_priority', {
   userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
   day: date('day', { mode: 'string' }).notNull(),
   title: text('title').notNull(),
+  done: boolean('done').notNull().default(false),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
 
@@ -77,6 +79,8 @@ export const habit = pgTable('habit', {
   id: text('id').primaryKey(),
   userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
   title: text('title').notNull(),
+  cadence: text('cadence').notNull().default('Daily'),
+  icon: text('icon').notNull().default('custom'),
   sortOrder: integer('sort_order').notNull().default(0),
   createdAt: timestamp('created_at').notNull().defaultNow(),
 }, (table) => [uniqueIndex('habit_user_title_unique').on(table.userId, table.title)]);
@@ -96,7 +100,79 @@ export const todayTodo = pgTable('today_todo', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 
+export const plannerGoal = pgTable('planner_goal', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  area: text('area').notNull(),
+  period: text('period').notNull(),
+  title: text('title').notNull(),
+  description: text('description').notNull().default(''),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const goalMilestone = pgTable('goal_milestone', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  goalId: text('goal_id').notNull().references(() => plannerGoal.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  done: boolean('done').notNull().default(false),
+  sortOrder: integer('sort_order').notNull().default(0),
+});
+
+export const calendarEvent = pgTable('calendar_event', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  day: date('day', { mode: 'string' }).notNull(),
+  title: text('title').notNull(),
+  category: text('category').notNull().default('Event'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const journalEntry = pgTable('journal_entry', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  day: date('day', { mode: 'string' }).notNull(),
+  mood: text('mood').notNull().default(''),
+  intention: text('intention').notNull().default(''),
+  evening: text('evening').notNull().default(''),
+  wins: jsonb('wins').$type<string[]>().notNull().default([]),
+  quickNote: text('quick_note').notNull().default(''),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => [uniqueIndex('journal_entry_user_day_unique').on(table.userId, table.day)]);
+
+export const monthlyReset = pgTable('monthly_reset', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  year: integer('year').notNull(),
+  month: integer('month').notNull(),
+  highlights: text('highlights').notNull().default(''),
+  release: text('release').notNull().default(''),
+  intentions: jsonb('intentions').$type<string[]>().notNull().default([]),
+  completedAt: timestamp('completed_at'),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+}, (table) => [uniqueIndex('monthly_reset_user_month_unique').on(table.userId, table.year, table.month)]);
+
+export const visionItem = pgTable('vision_item', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  category: text('category').notNull(),
+  title: text('title').notNull(),
+  note: text('note').notNull().default(''),
+  art: text('art').notNull().default('new'),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const plannerProfile = pgTable('planner_profile', {
+  userId: text('user_id').primaryKey().references(() => user.id, { onDelete: 'cascade' }),
+  location: text('location').notNull().default(''),
+  bio: text('bio').notNull().default(''),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
+
 export const authSchema = {
   user, session, account, verification, plannerPreference,
-  dailyPriority, habit, habitCompletion, todayTodo,
+  dailyPriority, habit, habitCompletion, todayTodo, plannerGoal, goalMilestone,
+  calendarEvent, journalEntry, monthlyReset, visionItem, plannerProfile,
 };

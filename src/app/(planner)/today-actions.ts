@@ -2,7 +2,7 @@
 
 import { and, eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
-import { dailyPriority, habit, habitCompletion, plannerPreference, todayTodo } from '@/lib/db/schema';
+import { dailyPriority, habit, habitCompletion, plannerPreference } from '@/lib/db/schema';
 import { requireSession } from '@/lib/auth/session';
 import { isDay, loadTodayData } from '@/lib/today/data';
 
@@ -23,23 +23,15 @@ export async function addDailyPriority(day: string, title: string) {
   const userId = await currentUserId();
   const item = { id: crypto.randomUUID(), userId, day, title: value };
   await getDb().insert(dailyPriority).values(item);
-  return { id: item.id, title: item.title };
+  return { id: item.id, title: item.title, done: false };
 }
 
-export async function addDashboardTodo(title: string, day: string) {
-  if (!isDay(day)) throw new Error('Choose a valid date.');
-  const value = title.trim().slice(0, 180);
-  if (!value) throw new Error('Add a to-do first.');
+export async function setDailyPriorityDone(id: string, day: string, done: boolean) {
+  if (!id || id.length > 100 || !isDay(day)) throw new Error('Choose a valid priority.');
   const userId = await currentUserId();
-  const todo = { id: crypto.randomUUID(), userId, title: value, day };
-  await getDb().insert(todayTodo).values(todo);
-  return { id: todo.id, title: todo.title, day: todo.day };
-}
-
-export async function removeDashboardTodo(id: string) {
-  if (!id || id.length > 100) return;
-  const userId = await currentUserId();
-  await getDb().delete(todayTodo).where(and(eq(todayTodo.id, id), eq(todayTodo.userId, userId)));
+  await getDb().update(dailyPriority).set({ done }).where(and(
+    eq(dailyPriority.id, id), eq(dailyPriority.userId, userId), eq(dailyPriority.day, day),
+  ));
 }
 
 export async function setDashboardHabitDone(habitId: string, day: string, done: boolean) {

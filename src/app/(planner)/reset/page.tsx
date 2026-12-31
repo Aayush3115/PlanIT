@@ -1,9 +1,11 @@
 'use client';
 
 import { ProfileMenu } from "@/components/profile-menu";
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { CalendarDays, CheckCircle2, Edit3, Flag, Grid2X2, RotateCcw, Sparkles, Images, Sun, Check } from 'lucide-react';
+import Link from 'next/link';
+import { CalendarDays, CheckCircle2, Edit3, Flag, Grid2X2, RotateCcw, Images, Sun, Check } from 'lucide-react';
+import { getMonthlyReset, saveMonthlyReset } from '../planner-actions';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
@@ -13,14 +15,17 @@ const navigation = [
 ];
 
 export default function ResetPage() {
-  const [highlights, setHighlights] = useState('Keeping my morning pages consistent and taking 25-minute afternoon walks before sunset.');
-  const [release, setRelease] = useState('Checking work email after 8 PM and over-stuffing Monday to-do lists.');
-  const [intentions, setIntentions] = useState(['Ship personal portfolio', 'Run 3x every week', 'Finish 2 books']);
+  const [highlights, setHighlights] = useState('');
+  const [release, setRelease] = useState('');
+  const [intentions, setIntentions] = useState(['', '', '']);
   const [completed, setCompleted] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => { getMonthlyReset(2026, 12).then((data) => { setHighlights(data.highlights); setRelease(data.release); setIntentions(data.intentions.length ? data.intentions : ['', '', '']); setCompleted(Boolean(data.completedAt)); }).catch(() => setError('Could not load your monthly reset.')); }, []);
 
   function finishReset(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setCompleted(true);
+    saveMonthlyReset(2026, 12, highlights, release, intentions, true).then(() => { setCompleted(true); setError(''); }).catch(() => setError('Could not save your reset.'));
   }
 
   function updateIntention(index: number, value: string) {
@@ -30,10 +35,11 @@ export default function ResetPage() {
   return <div className="planner-page reset-page">
     <div className="reset-backdrop" aria-hidden="true" />
     <div className="planner-shell">
-      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Reset' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{completed ? 'Reset complete' : 'Synced · Saved'}</span><ProfileMenu /></div></aside>
+      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <Link key={label} className={`nav-link ${label === 'Reset' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</Link>)}</nav></div><div className="sync-status"><span>{completed ? 'Reset complete' : 'Synced · Saved'}</span><ProfileMenu /></div></aside>
       <main className="main-content reset-main">
-        <header className="reset-heading"><div><span className="reset-kicker">DECEMBER <span aria-hidden="true">→</span> JANUARY 2027</span><h1>Monthly Reset</h1><p>Close December gently and carry only what matters into January.</p></div><button className="primary-button" onClick={() => setCompleted(true)}>{completed ? <Check size={16} /> : null}{completed ? 'Reset complete' : 'Complete reset'}</button></header>
+        <header className="reset-heading"><div><span className="reset-kicker">DECEMBER <span aria-hidden="true">→</span> JANUARY 2027</span><h1>Monthly Reset</h1><p>Close December gently and carry only what matters into January.</p></div><button className="primary-button" type="button" onClick={() => saveMonthlyReset(2026, 12, highlights, release, intentions, true).then(() => { setCompleted(true); setError(''); }).catch(() => setError('Could not save your reset.'))}>{completed ? <Check size={16} /> : null}{completed ? 'Reset complete' : 'Complete reset'}</button></header>
         {completed && <div className="reset-success" role="status"><CheckCircle2 size={17} /> Your January intentions are set. Here’s to a fresh start.</div>}
+        {error && <p role="alert" className="planner-error">{error}</p>}
         <form className="reset-steps" onSubmit={finishReset}>
           <article className="reset-step glass-panel"><div className="reset-step-heading"><span className="step-number">01</span><div><h2>1. Highlights &amp; what worked in December</h2><p>Name the habits, people, or moments that gave you energy.</p></div></div><textarea rows={4} aria-label="December highlights" value={highlights} onChange={(event) => setHighlights(event.target.value)} /></article>
           <article className="reset-step glass-panel"><div className="reset-step-heading"><span className="step-number">02</span><div><h2>2. What I am leaving behind</h2><p>Let go of unfinished clutter or commitments that no longer fit.</p></div></div><textarea rows={4} aria-label="What to release" value={release} onChange={(event) => setRelease(event.target.value)} /></article>

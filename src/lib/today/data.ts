@@ -2,7 +2,7 @@ import 'server-only';
 
 import { and, asc, count, eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
-import { dailyPriority, habit, habitCompletion, plannerPreference, todayTodo } from '@/lib/db/schema';
+import { dailyPriority, habit, habitCompletion, plannerPreference } from '@/lib/db/schema';
 
 const starterHabits = [
   'Morning journal pages',
@@ -30,16 +30,14 @@ export async function loadTodayData(userId: string, day: string) {
   }))).onConflictDoNothing();
   await db.insert(plannerPreference).values({ userId }).onConflictDoNothing();
 
-  const [habits, completions, priorities, todos, preferences, completionRows] = await Promise.all([
+  const [habits, completions, priorities, preferences, completionRows] = await Promise.all([
     db.select({ id: habit.id, title: habit.title }).from(habit)
       .where(eq(habit.userId, userId)).orderBy(asc(habit.sortOrder), asc(habit.createdAt)),
     db.select({ habitId: habitCompletion.habitId }).from(habitCompletion)
       .where(and(eq(habitCompletion.userId, userId), eq(habitCompletion.day, day))),
-    db.select({ id: dailyPriority.id, title: dailyPriority.title }).from(dailyPriority)
+    db.select({ id: dailyPriority.id, title: dailyPriority.title, done: dailyPriority.done }).from(dailyPriority)
       .where(and(eq(dailyPriority.userId, userId), eq(dailyPriority.day, day)))
       .orderBy(asc(dailyPriority.updatedAt)),
-    db.select({ id: todayTodo.id, title: todayTodo.title, day: todayTodo.day }).from(todayTodo)
-      .where(and(eq(todayTodo.userId, userId), eq(todayTodo.day, day))).orderBy(asc(todayTodo.createdAt)),
     db.select({ yearWord: plannerPreference.yearWord, sky: plannerPreference.sky }).from(plannerPreference)
       .where(eq(plannerPreference.userId, userId)).limit(1),
     db.select({ day: habitCompletion.day, total: count() }).from(habitCompletion)
@@ -63,7 +61,6 @@ export async function loadTodayData(userId: string, day: string) {
   return {
     day,
     priorities,
-    todos,
     habits: habits.map((item) => ({ ...item, done: doneIds.has(item.id) })),
     yearWord: preferences[0]?.yearWord ?? 'Optimistic',
     sky: preferences[0]?.sky ?? 'Auto',

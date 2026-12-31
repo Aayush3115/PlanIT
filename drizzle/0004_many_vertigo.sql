@@ -1,0 +1,1 @@
+ALTER TABLE "daily_priority" ADD COLUMN "done" boolean DEFAULT false NOT NULL;

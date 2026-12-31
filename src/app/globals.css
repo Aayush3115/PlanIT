@@ -94,6 +94,10 @@ h1 { margin: 0; font: 600 clamp(34px, 4.3vw, 46px)/1.13 'Playfair Display', Geor
 .priority-list { margin: 10px 0 0; padding-left: 24px; display: grid; gap: 7px; color: var(--ink); font-size: 12px; }
 .priority-list li { padding-left: 2px; line-height: 1.5; }
 .priority-list li::marker { color: #61734c; font-weight: 600; }
+.priority-list label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; overflow-wrap: anywhere; }
+.priority-list input { width: 17px; height: 17px; flex: 0 0 auto; margin: 1px 0 0; accent-color: #2d3d20; cursor: pointer; }
+.priority-list .priority-done span { color: #73766e; text-decoration: line-through; }
+.action-grid { grid-template-columns: minmax(0, 680px); }
 .habits-card { display: flex; flex-direction: column; gap: 16px; }
 .habits-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .habits-header > span { flex: 0 0 auto; color: var(--muted); font-size: 11px; }
@@ -214,6 +218,7 @@ h1 { margin: 0; font: 600 clamp(34px, 4.3vw, 46px)/1.13 'Playfair Display', Geor
 .calendar-event.goal { color: #fff; background: var(--pine); }
 .calendar-event.habit { color: #405134; background: rgba(199,213,180,.85); }
 .calendar-event.reset { color: #65442b; background: rgba(240,215,191,.9); }
+.calendar-event.todo { color: #355047; background: rgba(197,224,216,.9); }
 .more-items { color: var(--muted); font-size: 8px; }
 .calendar-rail { display: grid; gap: 14px; }
 .goals-overview { display: flex; flex-direction: column; gap: 16px; }

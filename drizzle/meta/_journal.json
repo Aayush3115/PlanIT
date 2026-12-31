@@ -22,6 +22,20 @@
       "when": 1798727744861,
       "tag": "0002_quick_killraven",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798743475792,
+      "tag": "0003_black_exiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798744509549,
+      "tag": "0004_many_vertigo",
+      "breakpoints": true
     }
   ]
 }

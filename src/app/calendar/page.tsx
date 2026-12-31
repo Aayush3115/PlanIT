@@ -99,7 +99,7 @@ export default function CalendarPage() {
   }
 
   function renderMonthGrid(cells: Date[], compact = false) {
-    return <><div className="weekday-grid">{weekdays.map((day) => <span key={day}>{compact ? day.slice(0, 1) : day}</span>)}</div><div className={`calendar-grid ${compact ? 'compact-grid' : ''}`}>{cells.map(renderDay)}</div></>;
+    return <><div className="weekday-grid">{weekdays.map((day) => <span key={day}>{compact ? day.slice(0, 1) : day}</span>)}</div><div className={`calendar-grid ${compact ? 'compact-grid' : ''}`}>{cells.map((date, index) => renderDay(date, index, compact))}</div></>;
   }
 
   return <div className="planner-page calendar-page">

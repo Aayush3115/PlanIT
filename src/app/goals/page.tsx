@@ -19,9 +19,9 @@ const navigation = [
   { label: 'Journal', href: '/journal', icon: Edit3 },
   { label: 'Goals', href: '/goals', icon: Flag },
   { label: 'Calendar', href: '/calendar', icon: CalendarDays },
-  { label: 'Habits', href: '/#habits', icon: CheckCircle2 },
+  { label: 'Habits', href: '/habits', icon: CheckCircle2 },
   { label: 'Reset', href: '#reset', icon: RotateCcw },
-  { label: 'Year', href: '#year', icon: Grid2X2 },
+  { label: 'Year', href: '/year', icon: Grid2X2 },
   { label: 'Vision board', href: '#vision-board', icon: Sparkles },
 ];
 const areas = ['All areas', 'Health', 'Career', 'Growth', 'Travel'] as const;

@@ -12,7 +12,7 @@ type CalendarItem = { id: number; date: string; title: string; category: Categor
 const navigation = [
   { label: 'Today', href: '/', icon: Sun },
   { label: 'Journal', href: '/journal', icon: Edit3 },
-  { label: 'Goals', href: '#goals', icon: Flag },
+  { label: 'Goals', href: '/goals', icon: Flag },
   { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Habits', href: '/#habits', icon: CheckCircle2 },
   { label: 'Reset', href: '#reset', icon: RotateCcw },

@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth';
+import { emailOTP } from 'better-auth/plugins';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { getDb } from '@/lib/db';
 import { authSchema } from '@/lib/db/schema';
@@ -10,8 +11,39 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
-    disableSignUp: true,
+    disableSignUp: false,
+    requireEmailVerification: true,
   },
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+  },
+  plugins: [emailOTP({
+    overrideDefaultEmailVerification: true,
+    otpLength: 6,
+    expiresIn: 10 * 60,
+    allowedAttempts: 5,
+    sendVerificationOTP: async ({ email, otp }) => {
+      const apiKey = process.env.RESEND_API_KEY;
+      if (!apiKey) throw new Error('RESEND_API_KEY is required to send verification codes.');
+      const from = process.env.EMAIL_FROM || 'PlanIT <onboarding@resend.dev>';
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to: [email],
+          subject: 'Your PlanIT verification code',
+          text: `Your PlanIT verification code is ${otp}. It expires in 10 minutes.`,
+          html: `<div style="font-family:Arial,sans-serif;color:#26351e"><h1>Verify your email</h1><p>Enter this code in PlanIT to finish creating your account:</p><p style="font-size:30px;font-weight:700;letter-spacing:8px">${otp}</p><p>This code expires in 10 minutes.</p></div>`,
+        }),
+      });
+      if (!response.ok) throw new Error('PlanIT could not send the verification email.');
+    },
+  })],
   ...(process.env.BETTER_AUTH_SECRET
     ? { secret: process.env.BETTER_AUTH_SECRET }
     : {}),

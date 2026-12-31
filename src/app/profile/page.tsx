@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Award, CalendarDays, Check, CheckCircle2, CloudCheck, Edit3, Flag, Flame, Grid2X2, MapPin, RotateCcw, Sparkles, Sun, UserRound, X } from 'lucide-react';
+import { Award, CalendarDays, Check, CheckCircle2, Edit3, Flag, Flame, Grid2X2, Images, MapPin, RotateCcw, Sparkles, Sun, UserRound, X, LogOut } from 'lucide-react';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
   { label: 'Goals', href: '/goals', icon: Flag }, { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Habits', href: '/habits', icon: CheckCircle2 }, { label: 'Reset', href: '/reset', icon: RotateCcw },
-  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '/vision', icon: Sparkles },
+  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '/vision', icon: Images },
 ];
 const badges = [
   { title: '7-Day Ember', detail: '7 consecutive days logged', icon: Flame, color: 'ember' },
@@ -33,11 +33,11 @@ export default function ProfilePage() {
   return <div className="planner-page profile-page">
     <div className="profile-backdrop" aria-hidden="true" />
     <div className="planner-shell">
-      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className="nav-link" href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><a className="profile-icon current-profile" href="/profile" aria-label="Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div></aside>
+      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className="nav-link" href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div></aside>
       <main className="main-content profile-main">
         <section className="profile-identity glass-panel">
           <div className="profile-identity-content">
-            <div className="profile-portrait" aria-hidden="true"><UserRound size={40} strokeWidth={1.4} /><span><Sparkles size={13} /></span></div>
+            <div className="profile-portrait" aria-hidden="true"><UserRound size={40} strokeWidth={1.4} /></div>
             <div className="profile-copy">
               <div className="profile-name-line">{editing ? <input className="profile-name-input" aria-label="Name" value={name} onChange={(event) => setName(event.target.value)} /> : <h1>{name}</h1>}<span className="level-pill">Level 2 Trailblazer</span></div>
               <p className="profile-handle">@aayush <i>·</i> <MapPin size={13} /> {editing ? <input className="profile-location-input" aria-label="Location" value={location} onChange={(event) => setLocation(event.target.value)} /> : location}</p>

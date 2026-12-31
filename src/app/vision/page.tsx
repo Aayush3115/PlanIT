@@ -2,14 +2,14 @@
 
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { CalendarDays, CheckCircle2, UserRound, Edit3, Flag, Grid2X2, Plus, RotateCcw, Sparkles, Sun, X } from 'lucide-react';
+import { CalendarDays, CheckCircle2, UserRound, LogOut, Edit3, Flag, Grid2X2, Plus, RotateCcw, Sparkles, Images, Sun, X } from 'lucide-react';
 
 type Vision = { id: number; category: string; title: string; note: string; art: string };
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
   { label: 'Goals', href: '/goals', icon: Flag }, { label: 'Calendar', href: '/calendar', icon: CalendarDays },
   { label: 'Habits', href: '/habits', icon: CheckCircle2 }, { label: 'Reset', href: '/reset', icon: RotateCcw },
-  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '/vision', icon: Sparkles },
+  { label: 'Year', href: '/year', icon: Grid2X2 }, { label: 'Vision board', href: '/vision', icon: Images },
 ];
 const initialVisions: Vision[] = [
   { id: 1, category: 'Career', title: 'Make meaningful work', note: 'Publish a portfolio that tells the story behind the work.', art: 'portfolio' },
@@ -38,7 +38,7 @@ export default function VisionPage() {
   return <div className="planner-page vision-page">
     <div className="vision-backdrop" aria-hidden="true" />
     <div className="planner-shell">
-      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Vision board' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>Synced · Saved</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div></aside>
+      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Vision board' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div></aside>
       <main className="main-content vision-main">
         <header className="vision-heading"><div><span className="vision-kicker"><Sparkles size={14} /> YOUR NORTH STAR</span><h1>Vision Board</h1><p>A visual reminder of the life you&apos;re building, one small step at a time.</p></div><button className="primary-button" onClick={() => setShowForm((open) => !open)}><Plus size={16} />Add vision</button></header>
         <section className="vision-word-card glass-panel"><div><span>WORD FOR 2027</span><h2>Optimistic</h2><p>Choose curiosity over perfection. Make space for progress, and trust the path you&apos;re on.</p></div><div className="vision-word-mark"><Sparkles size={25} /><span>01 / 01</span></div></section>

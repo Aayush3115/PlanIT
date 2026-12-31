@@ -468,3 +468,38 @@ a.primary-button { text-decoration: none; }
 .profile-bio-input { display: block; width: min(520px, 55vw); min-height: 58px; margin-top: 9px; border: 1px solid rgba(117,120,110,.22); border-radius: 9px; padding: 8px; color: var(--ink); background: rgba(255,255,255,.7); font: 10px/1.5 'Poppins', sans-serif; }
 @media (max-width: 1000px) { .profile-identity { align-items: flex-start; flex-direction: column; gap: 15px; } .profile-actions { align-self: flex-end; } .profile-details { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .profile-main { gap: 12px; } .profile-identity { padding: 15px; border-radius: 16px; } .profile-identity-content { align-items: flex-start; gap: 12px; } .profile-portrait { width: 65px; height: 65px; } .profile-portrait > svg { width: 29px; } .profile-name-line { align-items: flex-start; flex-direction: column; gap: 5px; } .profile-name-line h1 { font-size: 26px; } .profile-handle { flex-wrap: wrap; } .profile-bio { font-size: 9px; } .profile-actions { width: 100%; } .profile-actions button { flex: 1; justify-content: center; } .profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .profile-stat { min-height: 75px; padding: 11px; } .profile-stat strong { font-size: 18px; } .north-star-profile, .trail-badges { padding: 15px; border-radius: 16px; } .badge-list { grid-template-columns: 1fr; } .profile-name-input { width: 100%; font-size: 20px; } .profile-bio-input { width: 100%; } }
+.profile-identity { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.profile-identity-content { width: 100%; }
+.profile-copy { flex: 1; }
+.profile-actions { align-self: start; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .profile-identity { align-items: center; flex-direction: initial; }
+  .profile-identity-content { width: auto; }
+  .profile-actions { align-self: start; }
+  .profile-copy { max-width: 580px; }
+  .profile-name-line { align-items: center; }
+  .profile-bio-input { width: min(520px, 100%); }
+}
+@media (max-width: 700px) { .profile-identity { grid-template-columns: minmax(0, 1fr); } .profile-actions { align-self: stretch; } }
+.profile-menu { position: relative; }
+.profile-menu > summary { list-style: none; cursor: pointer; }
+.profile-menu > summary::-webkit-details-marker { display: none; }
+.profile-menu[open] > summary { outline: 2px solid rgba(44,58,30,.2); outline-offset: 2px; }
+.profile-menu-popover { width: 145px; position: absolute; z-index: 30; right: 0; bottom: calc(100% + 10px); padding: 5px; border: 1px solid rgba(117,120,110,.2); border-radius: 12px; background: rgba(255,254,250,.97); box-shadow: 0 12px 30px rgba(36,34,30,.14); backdrop-filter: blur(14px); }
+.profile-menu-popover a { min-height: 36px; padding: 0 9px; border-radius: 8px; display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 10px; }
+.profile-menu-popover a:hover { background: rgba(225,232,213,.65); }
+.profile-menu-popover svg { color: #61734c; }
+.login-page { min-height: 100vh; position: relative; isolation: isolate; display: grid; place-items: center; padding: 22px; }
+.login-backdrop { position: fixed; z-index: -1; inset: 0; background-image: linear-gradient(180deg, rgba(254,248,243,.72), rgba(240,220,229,.48), rgba(254,248,243,.78)), url('/images/year-summit.png'); background-size: cover; background-position: center; }
+.login-card { width: min(420px, 100%); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; align-items: center; }
+.login-logo { width: 165px; height: auto; }
+.login-card h1 { margin-top: 12px; font-size: 31px; }
+.login-card > p { margin: 7px 0 21px; color: var(--muted); font-size: 11px; }
+.login-card form { width: 100%; display: grid; gap: 13px; }
+.login-card label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; }
+.login-card label > div { height: 42px; border: 1px solid rgba(117,120,110,.24); border-radius: 11px; padding: 0 11px; display: flex; align-items: center; gap: 9px; color: #71805c; background: rgba(255,255,255,.72); }
+.login-card label input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; }
+.login-card form > .primary-button { width: 100%; margin-top: 4px; }
+.login-message { color: #596b48; text-align: center; font-size: 9px; }
+.login-back { margin-top: 17px; color: #5a6849; font-size: 10px; text-decoration: none; }
+.login-back:hover { text-decoration: underline; }

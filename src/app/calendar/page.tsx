@@ -3,8 +3,8 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, UserRound, Edit3,
-  Flag, Grid2X2, Plus, RotateCcw, Sparkles, Sun, X,
+  ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, UserRound, LogOut, Edit3,
+  Flag, Grid2X2, Plus, RotateCcw, Sparkles, Images, Sun, X,
 } from 'lucide-react';
 
 type Category = 'Event' | 'Goal' | 'Habit' | 'Journal reset';
@@ -17,7 +17,7 @@ const navigation = [
   { label: 'Habits', href: '/habits', icon: CheckCircle2 },
   { label: 'Reset', href: '/reset', icon: RotateCcw },
   { label: 'Year', href: '/year', icon: Grid2X2 },
-  { label: 'Vision board', href: '/vision', icon: Sparkles },
+  { label: 'Vision board', href: '/vision', icon: Images },
 ];
 const initialItems: CalendarItem[] = [
   { id: 1, date: '2026-12-29', title: 'Today', category: 'Habit' },
@@ -110,7 +110,7 @@ export default function CalendarPage() {
           <div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div>
           <nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Calendar' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav>
         </div>
-        <div className="sync-status"><span>Synced · Saved</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div>
+        <div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div>
       </aside>
 
       <main className="main-content calendar-main">

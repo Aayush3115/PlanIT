@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound,
-  Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles,
+  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound, LogOut,
+  Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles, Images,
   Sun, X,
 } from 'lucide-react';
 
@@ -16,7 +16,7 @@ const navigation = [
   { label: 'Habits', href: '/habits', icon: CheckCircle2 },
   { label: 'Reset', href: '/reset', icon: RotateCcw },
   { label: 'Year', href: '/year', icon: Grid2X2 },
-  { label: 'Vision board', href: '/vision', icon: Sparkles },
+  { label: 'Vision board', href: '/vision', icon: Images },
 ];
 const moods = ['Optimistic', 'Grounded', 'Calm', 'Energized', 'Reflective'];
 const week = [
@@ -53,7 +53,7 @@ export default function JournalPage() {
               {navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Journal' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}
             </nav>
           </div>
-          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><a className="profile-icon" href="/profile" aria-label="Open Aayush profile" title="Aayush profile"><UserRound size={15} /></a></div>
+          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><a href="/login"><LogOut size={15} />Log out</a></div></details></div>
         </aside>
 
         <main className="main-content journal-main">

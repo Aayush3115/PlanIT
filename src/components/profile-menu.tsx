@@ -1,0 +1,16 @@
+'use client';
+
+import Image from 'next/image';
+import { UserRound } from 'lucide-react';
+import { authClient } from '@/lib/auth/client';
+import { AuthSignOut } from '@/components/auth-sign-out';
+
+export function ProfileMenu() {
+  const { data: session } = authClient.useSession();
+  return <details className="profile-menu">
+    <summary className="profile-icon" aria-label="Open account menu" title={session?.user.name || 'Account menu'}>
+      {session?.user.image ? <Image src={session.user.image} alt="" width={28} height={28} unoptimized /> : <UserRound size={15} />}
+    </summary>
+    <div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div>
+  </details>;
+}

@@ -1,9 +1,10 @@
 'use client';
 
+import { ProfileMenu } from "@/components/profile-menu";
 import { useMemo, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound, LogOut,
+  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, LogOut,
   Edit3, Flag, Flame, Grid2X2, Moon, Plus, RotateCcw, Sparkles, Images,
   Sun, Sunrise, X,
 } from 'lucide-react';
@@ -75,7 +76,7 @@ export default function HomePage() {
               ))}
             </nav>
           </div>
-          <div className="sync-status"><span>Synced · Saved</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title={authSession?.user.name || 'Account menu'}>{authSession?.user.image ? <Image src={authSession.user.image} alt="" width={28} height={28} unoptimized /> : <UserRound size={15} />}</summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><button type="button" onClick={async () => { await authClient.signOut(); window.location.replace('/login'); }}><LogOut size={15} />Log out</button></div></details></div>
+          <div className="sync-status"><span>Synced · Saved</span><ProfileMenu /></div>
         </aside>
 
         <main className="main-content" id="today">

@@ -425,8 +425,13 @@ a.primary-button { text-decoration: none; }
 .profile-main { gap: 16px; }
 .profile-identity { border-radius: 20px; padding: 22px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
 .profile-identity-content { min-width: 0; display: flex; align-items: center; gap: 18px; }
+.profile-avatar-control { position: relative; display: grid; justify-items: center; gap: 6px; }
 .profile-portrait { width: 98px; height: 98px; position: relative; flex: 0 0 auto; border: 1px solid rgba(44,58,30,.14); border-radius: 50%; display: grid; place-items: center; color: #435638; background: linear-gradient(140deg, rgba(218,231,201,.9), rgba(234,211,244,.88)); }
-.profile-portrait > span { width: 27px; height: 27px; position: absolute; right: -2px; bottom: 4px; border: 2px solid #fffefa; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #6c7c5b; }
+.profile-portrait { padding: 0; overflow: hidden; font: inherit; cursor: pointer; }
+.profile-portrait:focus-visible { outline: 3px solid rgba(44,58,30,.34); outline-offset: 3px; }
+.profile-portrait > img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-input { display: none; }
+.profile-avatar-error { color: #a33a32; font-size: 10px; }
 .profile-copy { min-width: 0; }
 .profile-name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .profile-name-line h1 { margin: 0; font-size: clamp(27px, 3vw, 34px); }

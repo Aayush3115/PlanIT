@@ -1,9 +1,9 @@
 'use client';
 
-import { AuthSignOut } from "@/components/auth-sign-out";
+import { ProfileMenu } from "@/components/profile-menu";
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { CalendarDays, CheckCircle2, UserRound, Edit3, Flag, Grid2X2, RotateCcw, Sparkles, Images, Sun, Check } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Edit3, Flag, Grid2X2, RotateCcw, Sparkles, Images, Sun, Check } from 'lucide-react';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
@@ -30,7 +30,7 @@ export default function ResetPage() {
   return <div className="planner-page reset-page">
     <div className="reset-backdrop" aria-hidden="true" />
     <div className="planner-shell">
-      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Reset' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{completed ? 'Reset complete' : 'Synced · Saved'}</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div></details></div></aside>
+      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Reset' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{completed ? 'Reset complete' : 'Synced · Saved'}</span><ProfileMenu /></div></aside>
       <main className="main-content reset-main">
         <header className="reset-heading"><div><span className="reset-kicker">DECEMBER <span aria-hidden="true">→</span> JANUARY 2027</span><h1>Monthly Reset</h1><p>Close December gently and carry only what matters into January.</p></div><button className="primary-button" onClick={() => setCompleted(true)}>{completed ? <Check size={16} /> : null}{completed ? 'Reset complete' : 'Complete reset'}</button></header>
         {completed && <div className="reset-success" role="status"><CheckCircle2 size={17} /> Your January intentions are set. Here’s to a fresh start.</div>}

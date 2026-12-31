@@ -1,9 +1,10 @@
 'use client';
 
-import { AuthSignOut } from "@/components/auth-sign-out";
-import { useState } from 'react';
+import { ProfileMenu } from "@/components/profile-menu";
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Award, CalendarDays, Check, CheckCircle2, Edit3, Flag, Flame, Grid2X2, Images, MapPin, RotateCcw, Sparkles, Sun, UserRound, X } from 'lucide-react';
+import { authClient } from '@/lib/auth/client';
 
 const navigation = [
   { label: 'Today', href: '/', icon: Sun }, { label: 'Journal', href: '/journal', icon: Edit3 },
@@ -19,33 +20,80 @@ const badges = [
 ];
 
 export default function ProfilePage() {
+  const { data: session } = authClient.useSession();
+  const avatarInput = useRef<HTMLInputElement>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const [avatarError, setAvatarError] = useState('');
   const [name, setName] = useState('Aayush');
   const [location, setLocation] = useState('San Francisco, CA');
   const [bio, setBio] = useState('Mapping 2027 with calm morning pages, steady half-marathon training, and deliberate creative work.');
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  function saveProfile() {
+  useEffect(() => {
+    if (session?.user.name) setName(session.user.name);
+  }, [session?.user.name]);
+
+  async function saveProfile() {
+    const result = await authClient.updateUser({
+      name: name.trim(),
+      ...(avatarPreview ? { image: avatarPreview } : {}),
+    });
+    if (result.error) {
+      setAvatarError(result.error.message || 'Could not save your profile. Please try again.');
+      return;
+    }
     setEditing(false);
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1800);
   }
 
+  function chooseAvatar(file?: File) {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      setAvatarError('Choose a JPG or PNG image.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarError('Choose an image smaller than 5 MB.');
+      return;
+    }
+    setAvatarError('');
+    setEditing(true);
+    const reader = new FileReader();
+    reader.onload = () => setAvatarPreview(typeof reader.result === 'string' ? reader.result : null);
+    reader.readAsDataURL(file);
+  }
+
+  function cancelEdit() {
+    setEditing(false);
+    setAvatarPreview(null);
+    setAvatarError('');
+    if (session?.user.name) setName(session.user.name);
+    if (avatarInput.current) avatarInput.current.value = '';
+  }
+
   return <div className="planner-page profile-page">
     <div className="profile-backdrop" aria-hidden="true" />
     <div className="planner-shell">
-      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className="nav-link" href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div></details></div></aside>
+      <aside className="sidebar glass-panel"><div><div className="brand-row"><Image className="brand-logo" src="/images/planit-logo.png" alt="PlanIT — Plan, Track, Grow" width={1000} height={600} priority /></div><nav className="side-nav" aria-label="Planner sections">{navigation.map(({ label, href, icon: Icon }) => <a key={label} className="nav-link" href={href}><Icon size={18} />{label}</a>)}</nav></div><div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><ProfileMenu /></div></aside>
       <main className="main-content profile-main">
         <section className="profile-identity glass-panel">
           <div className="profile-identity-content">
-            <div className="profile-portrait" aria-hidden="true"><UserRound size={40} strokeWidth={1.4} /></div>
+            <div className="profile-avatar-control">
+              <button type="button" className="profile-portrait" aria-label="Choose a new profile picture" title="Click to choose a new profile picture" onClick={() => { setEditing(true); avatarInput.current?.click(); }}>
+                {avatarPreview || session?.user.image ? <Image src={avatarPreview || session?.user.image || ''} alt="Profile picture" width={98} height={98} unoptimized /> : <UserRound size={40} strokeWidth={1.4} />}
+              </button>
+              <input ref={avatarInput} className="profile-avatar-input" type="file" accept="image/jpeg,image/png" aria-label="Choose a new profile picture" onChange={(event) => chooseAvatar(event.target.files?.[0])} />
+              {avatarError && <small className="profile-avatar-error" role="alert">{avatarError}</small>}
+            </div>
             <div className="profile-copy">
               <div className="profile-name-line">{editing ? <input className="profile-name-input" aria-label="Name" value={name} onChange={(event) => setName(event.target.value)} /> : <h1>{name}</h1>}<span className="level-pill">Level 2 Trailblazer</span></div>
               <p className="profile-handle">@aayush <i>·</i> <MapPin size={13} /> {editing ? <input className="profile-location-input" aria-label="Location" value={location} onChange={(event) => setLocation(event.target.value)} /> : location}</p>
               {editing ? <textarea className="profile-bio-input" aria-label="Profile bio" rows={3} value={bio} onChange={(event) => setBio(event.target.value)} /> : <p className="profile-bio">{bio}</p>}
             </div>
           </div>
-          <div className="profile-actions">{editing ? <><button className="subtle-button" onClick={() => setEditing(false)}><X size={15} />Cancel</button><button className="primary-button" onClick={saveProfile}><Check size={15} />Save profile</button></> : <button className="primary-button" onClick={() => setEditing(true)}><Edit3 size={15} />Edit profile</button>}</div>
+          <div className="profile-actions">{editing ? <><button className="subtle-button" onClick={cancelEdit}><X size={15} />Cancel</button><button className="primary-button" onClick={saveProfile}><Check size={15} />Save profile</button></> : <button className="primary-button" onClick={() => setEditing(true)}><Edit3 size={15} />Edit profile</button>}</div>
         </section>
 
         <section className="profile-stats" aria-label="Planner progress"><article className="profile-stat glass-panel"><span>CURRENT STREAK</span><strong>12 days</strong><Flame size={19} /></article><article className="profile-stat glass-panel"><span>TOTAL POINTS</span><strong>120 pts</strong><Sparkles size={19} /></article><article className="profile-stat glass-panel"><span>JOURNAL ENTRIES</span><strong>42</strong><Edit3 size={19} /></article><article className="profile-stat glass-panel"><span>ACTIVE GOALS</span><strong>6</strong><Flag size={19} /></article></section>

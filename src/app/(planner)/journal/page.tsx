@@ -1,10 +1,10 @@
 'use client';
 
-import { AuthSignOut } from "@/components/auth-sign-out";
+import { ProfileMenu } from "@/components/profile-menu";
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, UserRound, Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles, Images,
+  ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Edit3, Flag, Flame, Grid2X2, Heart, Moon, RotateCcw, Sparkles, Images,
   Sun, X,
 } from 'lucide-react';
 
@@ -53,7 +53,7 @@ export default function JournalPage() {
               {navigation.map(({ label, href, icon: Icon }) => <a key={label} className={`nav-link ${label === 'Journal' ? 'active' : ''}`} href={href}><Icon size={18} />{label}</a>)}
             </nav>
           </div>
-          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><details className="profile-menu"><summary className="profile-icon" aria-label="Open account menu" title="Account menu"><UserRound size={15} /></summary><div className="profile-menu-popover"><a href="/profile"><UserRound size={15} />Profile</a><AuthSignOut /></div></details></div>
+          <div className="sync-status"><span>{saved ? 'Saved just now' : 'Synced · Saved'}</span><ProfileMenu /></div>
         </aside>
 
         <main className="main-content journal-main">

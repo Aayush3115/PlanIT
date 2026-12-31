@@ -16,18 +16,14 @@ export async function loadDashboardDay(day: string) {
   return loadTodayData(await currentUserId(), day);
 }
 
-export async function saveDailyPriority(day: string, title: string) {
+export async function addDailyPriority(day: string, title: string) {
   if (!isDay(day)) throw new Error('Choose a valid date.');
   const value = title.trim().slice(0, 240);
+  if (!value) throw new Error('Enter a priority first.');
   const userId = await currentUserId();
-  const db = getDb();
-  if (!value) {
-    await db.delete(dailyPriority).where(and(eq(dailyPriority.userId, userId), eq(dailyPriority.day, day)));
-    return '';
-  }
-  await db.insert(dailyPriority).values({ id: crypto.randomUUID(), userId, day, title: value })
-    .onConflictDoUpdate({ target: [dailyPriority.userId, dailyPriority.day], set: { title: value, updatedAt: new Date() } });
-  return value;
+  const item = { id: crypto.randomUUID(), userId, day, title: value };
+  await getDb().insert(dailyPriority).values(item);
+  return { id: item.id, title: item.title };
 }
 
 export async function addDashboardTodo(title: string, day: string) {

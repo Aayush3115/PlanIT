@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 import { ProfileMenu } from '@/components/profile-menu';
 import {
-  addDashboardTodo, loadDashboardDay, removeDashboardTodo,
-  saveDailyPriority, saveDashboardPreferences, setDashboardHabitDone,
+  addDashboardTodo, addDailyPriority, loadDashboardDay, removeDashboardTodo,
+  saveDashboardPreferences, setDashboardHabitDone,
 } from './today-actions';
 import type { DashboardData } from '@/lib/today/types';
 
@@ -40,7 +40,7 @@ function formatDay(day: string) {
 
 export function TodayDashboard({ initialData, firstName }: { initialData: DashboardData; firstName: string }) {
   const [data, setData] = useState(initialData);
-  const [priority, setPriority] = useState(initialData.priority);
+  const [priorityDraft, setPriorityDraft] = useState('');
   const [quickTitle, setQuickTitle] = useState('');
   const [todoOffset, setTodoOffset] = useState('0');
   const [busy, setBusy] = useState(false);
@@ -53,7 +53,7 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
     try {
       const next = await loadDashboardDay(nextDay);
       setData(next);
-      setPriority(next.priority);
+      setPriorityDraft('');
       setMessage('');
     } catch {
       setMessage('Could not load that day. Please try again.');
@@ -66,9 +66,9 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
     event.preventDefault();
     setBusy(true);
     try {
-      const value = await saveDailyPriority(data.day, priority);
-      setPriority(value);
-      setData((current) => ({ ...current, priority: value }));
+      const item = await addDailyPriority(data.day, priorityDraft);
+      setData((current) => ({ ...current, priorities: [...current.priorities, item] }));
+      setPriorityDraft('');
       setMessage('Priority saved.');
     } catch {
       setMessage('Could not save the priority. Please try again.');
@@ -194,9 +194,10 @@ export function TodayDashboard({ initialData, firstName }: { initialData: Dashbo
             <article className="content-card glass-panel">
               <div><h2>Today&apos;s priority</h2><p>The one thing that matters most</p></div>
               <form className="priority-form" onSubmit={savePriority}>
-                <input aria-label="Today's priority" value={priority} onChange={(event) => setPriority(event.target.value)} maxLength={240} />
-                <button className="primary-button compact" type="submit" disabled={busy}>Set</button>
+                <input aria-label="Today's priority" placeholder="Add a priority" value={priorityDraft} onChange={(event) => setPriorityDraft(event.target.value)} maxLength={240} />
+                <button className="primary-button compact" type="submit" disabled={busy || !priorityDraft.trim()}>Set</button>
               </form>
+              {data.priorities.length > 0 && <ol className="priority-list">{data.priorities.map((item) => <li key={item.id}>{item.title}</li>)}</ol>}
             </article>
             <article className="content-card glass-panel">
               <div><h2>Quick add</h2><p>Capture a to-do or calendar reminder</p></div>

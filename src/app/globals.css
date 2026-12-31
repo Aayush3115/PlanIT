@@ -91,6 +91,9 @@ h1 { margin: 0; font: 600 clamp(34px, 4.3vw, 46px)/1.13 'Playfair Display', Geor
 .todo-list li { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 11px; }
 .todo-list li > svg { color: #6c7c5b; }
 .todo-list li button { margin-left: auto; border: 0; background: transparent; color: #777; display: grid; place-items: center; }
+.priority-list { margin: 10px 0 0; padding-left: 24px; display: grid; gap: 7px; color: var(--ink); font-size: 12px; }
+.priority-list li { padding-left: 2px; line-height: 1.5; }
+.priority-list li::marker { color: #61734c; font-weight: 600; }
 .habits-card { display: flex; flex-direction: column; gap: 16px; }
 .habits-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .habits-header > span { flex: 0 0 auto; color: var(--muted); font-size: 11px; }
@@ -615,3 +618,44 @@ a.primary-button { text-decoration: none; }
 .auth-socials button small { color: #77796f; font-size: 8px; }
 @media (max-width: 760px) { .auth-socials button { gap: 6px; } .auth-socials button small { font-size: 7px; } }
 @media (max-width: 520px) { .login-card { padding: 28px 24px; } .login-logo { width: min(240px, 80%); } .login-card h1 { font-size: clamp(30px, 8vw, 36px); } }
+
+@media (min-width: 1001px) {
+  .planner-shell { width: min(1560px, 100%); padding: 28px; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+  .main-content { gap: 24px; }
+  .nav-link { min-height: 48px; font-size: 15px; }
+  .sync-status { font-size: 13px; }
+  .date-stepper { min-height: 42px; font-size: 14px; }
+  .glass-chip { min-height: 40px; font-size: 13px; }
+  .greeting-row h1 { font-size: clamp(42px, 4.5vw, 54px); }
+  .word-line { font-size: 16px; }
+  .word-line em { font-size: 19px; }
+  .summit-card strong { font-size: 14px; }
+  .summit-card small { font-size: 12px; }
+  .reset-card h2, .content-card h2, .habits-card h2 { font-size: 16px; }
+  .reset-card p, .content-card p, .habits-card p { font-size: 14px; }
+  .primary-button { min-height: 44px; font-size: 14px; }
+  .priority-form input, .quick-form input, .quick-form select { height: 44px; font-size: 14px; }
+  .priority-list { font-size: 14px; }
+  .habit-row { min-height: 56px; }
+  .habit-name { font-size: 14px; }
+  .habit-points { font-size: 12px; }
+  .planner-page p { font-size: max(14px, 1em) !important; }
+  .planner-page :is(button, input, select, textarea) { font-size: max(14px, 1em) !important; }
+  .planner-page small { font-size: max(12px, 1em) !important; }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .planner-page p { font-size: max(13px, 1em) !important; }
+  .planner-page :is(button, input, select, textarea) { font-size: max(13px, 1em) !important; }
+  .nav-link { font-size: 13px; }
+  .date-stepper, .glass-chip { font-size: 12px; }
+}
+
+@media (max-width: 700px) {
+  .planner-page p { font-size: max(12px, 1em) !important; }
+  .planner-page :is(button, input, select, textarea) { font-size: max(12px, 1em) !important; }
+  .nav-link { font-size: 12px; }
+  .date-stepper, .glass-chip { font-size: 11px; }
+  .habit-name { font-size: 12px; }
+  .priority-list { font-size: 12px; }
+}

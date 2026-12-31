@@ -35,8 +35,9 @@ export async function loadTodayData(userId: string, day: string) {
       .where(eq(habit.userId, userId)).orderBy(asc(habit.sortOrder), asc(habit.createdAt)),
     db.select({ habitId: habitCompletion.habitId }).from(habitCompletion)
       .where(and(eq(habitCompletion.userId, userId), eq(habitCompletion.day, day))),
-    db.select({ title: dailyPriority.title }).from(dailyPriority)
-      .where(and(eq(dailyPriority.userId, userId), eq(dailyPriority.day, day))).limit(1),
+    db.select({ id: dailyPriority.id, title: dailyPriority.title }).from(dailyPriority)
+      .where(and(eq(dailyPriority.userId, userId), eq(dailyPriority.day, day)))
+      .orderBy(asc(dailyPriority.updatedAt)),
     db.select({ id: todayTodo.id, title: todayTodo.title, day: todayTodo.day }).from(todayTodo)
       .where(and(eq(todayTodo.userId, userId), eq(todayTodo.day, day))).orderBy(asc(todayTodo.createdAt)),
     db.select({ yearWord: plannerPreference.yearWord, sky: plannerPreference.sky }).from(plannerPreference)
@@ -61,7 +62,7 @@ export async function loadTodayData(userId: string, day: string) {
 
   return {
     day,
-    priority: priorities[0]?.title ?? '',
+    priorities,
     todos,
     habits: habits.map((item) => ({ ...item, done: doneIds.has(item.id) })),
     yearWord: preferences[0]?.yearWord ?? 'Optimistic',

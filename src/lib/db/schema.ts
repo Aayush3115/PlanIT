@@ -71,7 +71,7 @@ export const dailyPriority = pgTable('daily_priority', {
   day: date('day', { mode: 'string' }).notNull(),
   title: text('title').notNull(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
-}, (table) => [uniqueIndex('daily_priority_user_day_unique').on(table.userId, table.day)]);
+});
 
 export const habit = pgTable('habit', {
   id: text('id').primaryKey(),

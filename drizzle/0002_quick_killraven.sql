@@ -1,0 +1,1 @@
+DROP INDEX "daily_priority_user_day_unique";

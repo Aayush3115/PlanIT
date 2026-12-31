@@ -1,6 +1,6 @@
 export type DashboardData = {
   day: string;
-  priority: string;
+  priorities: { id: string; title: string }[];
   todos: { id: string; title: string; day: string }[];
   habits: { id: string; title: string; done: boolean }[];
   yearWord: string;

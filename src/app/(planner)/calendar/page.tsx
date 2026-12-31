@@ -117,7 +117,7 @@ export default function CalendarPage() {
         {error && <p role="alert" className="planner-error">{error}</p>}
 
         {showEventForm && <form className="event-form glass-panel" onSubmit={addEvent}>
-          <label>Event title<input autoFocus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="What’s happening?" /></label>
+          <label>Item title<input autoFocus value={eventTitle} onChange={(event) => setEventTitle(event.target.value)} placeholder="What’s happening?" /></label>
           <label>Date<input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} /></label>
           <label>Type<select value={eventCategory} onChange={(event) => setEventCategory(event.target.value as Category)}><option>Event</option><option>To-do</option><option>Goal</option><option>Habit</option><option>Journal reset</option></select></label>
           <button className="primary-button" type="submit">Add to calendar</button>

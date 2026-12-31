@@ -498,12 +498,31 @@ a.primary-button { text-decoration: none; }
 .profile-menu > summary { list-style: none; cursor: pointer; }
 .profile-menu > summary::-webkit-details-marker { display: none; }
 .profile-menu[open] > summary { outline: 2px solid rgba(44,58,30,.2); outline-offset: 2px; }
-.profile-menu-popover { width: 145px; position: absolute; z-index: 30; right: 0; bottom: calc(100% + 10px); padding: 5px; border: 1px solid rgba(117,120,110,.2); border-radius: 12px; background: rgba(255,254,250,.97); box-shadow: 0 12px 30px rgba(36,34,30,.14); backdrop-filter: blur(14px); }
+.profile-menu-popover { width: 210px; position: absolute; z-index: 30; right: 0; bottom: calc(100% + 10px); padding: 7px; border: 1px solid rgba(117,120,110,.2); border-radius: 12px; background: rgba(255,254,250,.97); box-shadow: 0 12px 30px rgba(36,34,30,.14); backdrop-filter: blur(14px); }
 .profile-menu-popover a { min-height: 36px; padding: 0 9px; border-radius: 8px; display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 10px; }
 .profile-menu-popover button { width: 100%; min-height: 36px; padding: 0 9px; border: 0; border-radius: 8px; display: flex; align-items: center; gap: 8px; color: var(--ink); background: transparent; text-align: left; font: inherit; font-size: 10px; cursor: pointer; }
 .profile-menu-popover a:hover { background: rgba(225,232,213,.65); }
 .profile-menu-popover button:hover { background: rgba(225,232,213,.65); }
 .profile-menu-popover svg { color: #61734c; }
+.theme-picker { padding: 5px 4px 8px; border-bottom: 1px solid rgba(117,120,110,.14); }
+.theme-picker-title { display: block; padding: 0 5px 5px; color: var(--muted); font-size: 10px; font-weight: 600; }
+.theme-picker-options { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.profile-menu-popover .theme-option { min-height: 31px; padding: 0 5px; gap: 6px; border: 1px solid transparent; font-size: 9px; }
+.profile-menu-popover .theme-option[aria-pressed="true"] { border-color: var(--pine); background: rgba(225,232,213,.48); }
+.theme-swatch { width: 12px; height: 12px; flex: 0 0 auto; border: 1px solid rgba(0,0,0,.1); border-radius: 50%; }
+
+:root[data-planner-theme="ocean"] { --ink: #1b303a; --muted: #62757d; --pine: #315d78; --pine-hover: #3e7392; --line: rgba(62,105,128,.22); --paper: #f7fcff; }
+:root[data-planner-theme="lavender"] { --ink: #30243b; --muted: #72667c; --pine: #644b7d; --pine-hover: #795e95; --line: rgba(111,84,137,.2); --paper: #fcf8ff; }
+:root[data-planner-theme="sunset"] { --ink: #382a20; --muted: #79685a; --pine: #82532e; --pine-hover: #9a663b; --line: rgba(137,92,54,.2); --paper: #fffaf3; }
+:root[data-planner-theme="ocean"] .planner-page { background-color: #d8e9ef; }
+:root[data-planner-theme="lavender"] .planner-page { background-color: #e9dff0; }
+:root[data-planner-theme="sunset"] .planner-page { background-color: #f2dfcc; }
+:root[data-planner-theme="ocean"] .planner-page > [class$="-backdrop"] { filter: hue-rotate(145deg) saturate(.8); }
+:root[data-planner-theme="lavender"] .planner-page > [class$="-backdrop"] { filter: hue-rotate(35deg) saturate(.75); }
+:root[data-planner-theme="sunset"] .planner-page > [class$="-backdrop"] { filter: sepia(.2) saturate(1.08) hue-rotate(-12deg); }
+:root[data-planner-theme="ocean"] .glass-panel, :root[data-planner-theme="ocean"] .glass-chip { background-color: rgba(242,250,253,.84); }
+:root[data-planner-theme="lavender"] .glass-panel, :root[data-planner-theme="lavender"] .glass-chip { background-color: rgba(250,246,253,.84); }
+:root[data-planner-theme="sunset"] .glass-panel, :root[data-planner-theme="sunset"] .glass-chip { background-color: rgba(255,249,241,.84); }
 .profile-icon img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .login-page { min-height: 100vh; position: relative; isolation: isolate; display: grid; place-items: center; padding: 22px; }
 .login-backdrop { position: fixed; z-index: -1; inset: 0; background-image: linear-gradient(180deg, rgba(254,248,243,.72), rgba(240,220,229,.48), rgba(254,248,243,.78)), url('/images/year-summit.png'); background-size: cover; background-position: center; }
